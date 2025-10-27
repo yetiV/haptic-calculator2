@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Haptic Calculator</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding calculator-container">
+  <div class="display">
+    {{ display || '0' }}
+  </div>
+
+  <ion-grid>
+    <ion-row *ngFor="let row of buttonLayout">
+      <ion-col *ngFor="let btn of row" size="3">
+        <ion-button
+          expand="block"
+          [color]="btn.color || 'light'"
+          (click)="onButtonPress(btn.value)"
+        >
+          {{ btn.label }}
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
